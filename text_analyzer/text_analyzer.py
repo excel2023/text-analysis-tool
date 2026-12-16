@@ -30,5 +30,6 @@ def tokenize_text(rawtext):
     return sentences, words
 
 rt = "i love programming. programming is fun. i love solving problems."
-tokenize_text(rt) 
-print(tokenize_text(rt))
+sentences, words = tokenize_text(rt)
+print("Sentences: ", sentences)
+print(f"words: {words}")
