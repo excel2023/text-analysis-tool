@@ -15,8 +15,9 @@
 #         return None
 
 def tokenize_text(rawtext):
+    normalized_text = rawtext.replace("!", ".").replace("?",".")
     sentences = []
-    for sentence in rawtext.split("."):
+    for sentence in normalized_text.split("."):
         cleaned_sentence = sentence.strip()
         if cleaned_sentence:
             sentences.append(cleaned_sentence)
@@ -29,7 +30,29 @@ def tokenize_text(rawtext):
             words.append(cleaned_word)
     return sentences, words
 
-rt = "i love programming. programming is fun. i love solving problems."
+
+# Implement the analyze_text function to compute and return 
+# total word count, sentence count, average word length, 
+# and average sentence length.
+
+def analyze_text(text):
+    sentences, words = tokenize_text(text)
+    total_words = len(words)
+    total_sentences = len(sentences)
+
+    total_word_char = 0
+    for word in words:
+        total_word_char += len(word)
+    average_word_length = round(total_word_char/total_words, 2) if total_words > 0 else 0
+    average_sentence_length = round(total_words/total_sentences, 2) if total_sentences > 0 else 0
+
+    return {"Word count" : total_words, 
+            "Sentence count" : total_sentences, 
+            "Average word length" : average_word_length, 
+            "Average sentence length" : average_sentence_length}
+
+rt = "I love programming. Programming is fun? i love solving problems!"
 sentences, words = tokenize_text(rt)
 print("Sentences: ", sentences)
-print(f"words: {words}")
+print("words: ", words)
+print(analyze_text(rt))
