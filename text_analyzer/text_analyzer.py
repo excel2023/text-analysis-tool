@@ -30,11 +30,6 @@ def tokenize_text(rawtext):
             words.append(cleaned_word)
     return sentences, words
 
-
-# Implement the analyze_text function to compute and return 
-# total word count, sentence count, average word length, 
-# and average sentence length.
-
 def analyze_text(text):
     sentences, words = tokenize_text(text)
     total_words = len(words)
@@ -46,10 +41,19 @@ def analyze_text(text):
     average_word_length = round(total_word_char/total_words, 2) if total_words > 0 else 0
     average_sentence_length = round(total_words/total_sentences, 2) if total_sentences > 0 else 0
 
+    word_count = {}
+    for word in words:
+        if word in word_count:
+            word_count[word] += 1
+        else:
+            word_count[word] = 1
+    # add logic here to extract the top 5 most frequent words
+    
+
     return {"Word count" : total_words, 
             "Sentence count" : total_sentences, 
             "Average word length" : average_word_length, 
-            "Average sentence length" : average_sentence_length}
+            "Average sentence length" : average_sentence_length}, word_count
 
 rt = "I love programming. Programming is fun? i love solving problems!"
 sentences, words = tokenize_text(rt)
